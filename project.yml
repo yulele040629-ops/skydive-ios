@@ -89,7 +89,6 @@ targets:
         product: DeviceHubCore
       - package: DeviceHubKit
         product: DeviceHubClient
-        embed: false
       - package: DeviceHubKit
         product: DeviceHubDiagnostics
       - package: DeviceHubKit
