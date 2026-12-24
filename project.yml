@@ -49,44 +49,6 @@ targets:
         PRODUCT_MODULE_NAME: DeviceHubLive
         SKIP_INSTALL: YES
         SWIFT_INSTALL_OBJC_HEADER: NO
-  GlideTunnel:
-    type: app-extension
-    platform: iOS
-    sources:
-      - path: Templates/EmbeddedTunnel/PacketTunnelProvider.swift
-    configFiles:
-      Debug: Config/Project.xcconfig
-      Release: Config/Project.xcconfig
-    dependencies:
-      - package: CellUse
-        product: CellUseTunnel
-    settings:
-      base:
-        INFOPLIST_FILE: Templates/EmbeddedTunnel/Info.plist
-        CODE_SIGN_ENTITLEMENTS: Templates/EmbeddedTunnel/Tunnel.entitlements
-        PRODUCT_BUNDLE_IDENTIFIER: $(PROBE_BUNDLE_ID).tunnel
-        DEVELOPMENT_TEAM: $(PROBE_TEAM)
-        CODE_SIGN_STYLE: Automatic
-        TARGETED_DEVICE_FAMILY: "1"
-        SKIP_INSTALL: YES
-  SkydiveActivity:
-    type: app-extension
-    platform: iOS
-    sources:
-      - path: Examples/SkydiveActivity
-      - path: Examples/SharedBrand
-    configFiles:
-      Debug: Config/Project.xcconfig
-      Release: Config/Project.xcconfig
-    settings:
-      base:
-        INFOPLIST_FILE: Config/Activity.plist
-        PRODUCT_BUNDLE_IDENTIFIER: $(PROBE_BUNDLE_ID).activity
-        DEVELOPMENT_TEAM: $(PROBE_TEAM)
-        CODE_SIGN_STYLE: Automatic
-        TARGETED_DEVICE_FAMILY: "1"
-        APPLICATION_EXTENSION_API_ONLY: YES
-        SKIP_INSTALL: YES
   CellUseDemo:
     type: application
     platform: iOS
@@ -120,10 +82,6 @@ targets:
       - package: CellUse
       - package: CellUse
         product: CellUseTunnel
-      - target: SkydiveActivity
-        embed: true
-      - target: GlideTunnel
-        embed: true
       - package: WebRTC
       - package: DeviceHubKit
         product: DeviceHubMedia
@@ -131,6 +89,7 @@ targets:
         product: DeviceHubCore
       - package: DeviceHubKit
         product: DeviceHubClient
+        embed: false
       - package: DeviceHubKit
         product: DeviceHubDiagnostics
       - package: DeviceHubKit
@@ -139,7 +98,6 @@ targets:
         product: DeviceHubTransport
     settings:
       base:
-        CODE_SIGN_ENTITLEMENTS: Templates/EmbeddedTunnel/Host.entitlements
         SWIFT_OBJC_BRIDGING_HEADER: Examples/CellUseDemo/SkydiveBridge.h
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         INFOPLIST_FILE: Config/Info.plist
